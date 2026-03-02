@@ -1,0 +1,18 @@
+{{ define "main" }}
+
+<section class="recent-posts">
+  <div class="section-header">
+    <h2 class="section-header__title">Recent Posts</h2>
+    <a class="section-header__link" href="/posts/">All posts →</a>
+  </div>
+  <div class="post-list">
+    {{ $posts := where .Site.RegularPages "Section" "posts" }}
+    {{ range first 3 $posts }}
+      {{ partial "post-preview.html" . }}
+    {{ end }}
+  </div>
+  {{ if eq (len (where .Site.RegularPages "Section" "posts")) 0 }}
+    <p class="empty-state">No posts yet. Check back soon.</p>
+  {{ end }}
+</section>
+{{ end }}

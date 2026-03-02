@@ -1,0 +1,29 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post__header">
+    <div class="post__meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ with .Params.tags }}
+        <span class="post__tags">
+          {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+        </span>
+      {{ end }}
+    </div>
+    <h1 class="post__title">{{ .Title }}</h1>
+    {{ with .Description }}
+      <p class="post__description">{{ . }}</p>
+    {{ end }}
+  </header>
+  {{ with .Params.image }}
+    <img class="post__cover" src="{{ . }}" alt="{{ $.Title }}" />
+  {{ end }}
+  <div class="post__content">
+    {{ .Content }}
+  </div>
+  <footer class="post__footer">
+    {{ if eq .Section "posts" }}
+      <a class="back-link" href="/posts/">← All posts</a>
+    {{ end }}
+  </footer>
+</article>
+{{ end }}

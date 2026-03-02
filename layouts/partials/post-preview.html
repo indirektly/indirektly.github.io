@@ -1,0 +1,22 @@
+<article class="post-preview{{ with .Params.image }} post-preview--has-image{{ end }}">
+  <div class="post-preview__body">
+    <div class="post-preview__meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ with .Params.tags }}
+        <span class="post-preview__tags">
+          {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+        </span>
+      {{ end }}
+    </div>
+    <h2 class="post-preview__title">
+      <a href="{{ .Permalink }}">{{ .Title }}</a>
+    </h2>
+    <p class="post-preview__summary">{{ with .Description }}{{ . }}{{ else }}{{ .Summary }}{{ end }}</p>
+    <a class="post-preview__read-more" href="{{ .Permalink }}">Read more →</a>
+  </div>
+  {{ with .Params.image }}
+    <a class="post-preview__image-link" href="{{ $.Permalink }}" tabindex="-1" aria-hidden="true">
+      <img class="post-preview__image" src="{{ . }}" alt="{{ $.Title }}" loading="lazy" />
+    </a>
+  {{ end }}
+</article>

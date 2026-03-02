@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <p>
+    &copy; {{ now.Year }} {{ .Site.Params.author | default .Site.Title }}
+    {{ with .Site.Params.githubURL }}
+      · <a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    {{ end }}
+  </p>
+</footer>

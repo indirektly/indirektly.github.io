@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="page-header">
+  <h1 class="page-header__title">{{ .Title }}</h1>
+</div>
+<div class="post-list">
+  {{ range .Pages }}
+    {{ partial "post-preview.html" . }}
+  {{ else }}
+    <p class="empty-state">No posts yet. Check back soon.</p>
+  {{ end }}
+</div>
+{{ end }}
